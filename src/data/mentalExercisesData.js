@@ -1,23 +1,6 @@
 export const mentalExercisesData = {
   en: [
     {
-      id: 'physical',
-      title: 'Physical Exercises',
-      subtitle: 'Focusing on body movement',
-      summary: 'Physical activity improves blood and oxygen flow to the brain and stimulates the release of BDNF protein, which is responsible for growing and protecting neurons. It also helps reduce stress, which can accelerate cognitive decline.',
-      coverImage: '/images/education/exercise_tasks_1777347869581.png',
-      content: [
-        {
-          heading: '1. Light Activity',
-          text: 'Gentle walking or seated "Chair Exercises" are excellent ways to maintain physical health without overexertion.'
-        },
-        {
-          heading: '2. Simplified Explanation',
-          text: 'These exercises aim to keep the body active and ensure the brain receives the nutrients it needs through better circulation.'
-        }
-      ]
-    },
-    {
       id: 'cognitive',
       title: 'Cognitive Exercises',
       subtitle: 'Training the mind like a muscle',
@@ -31,6 +14,33 @@ export const mentalExercisesData = {
         {
           heading: '2. Reminiscence & Discussion',
           text: 'Reading and discussing old events helps reinforce long-term memory and verbal expression.'
+        },
+        {
+          heading: '3. Interactive Games',
+          text: 'Play these carefully selected interactive games to keep your mind sharp and engaged:',
+          links: [
+            { name: 'Skydom (Match-3)', url: 'https://www.crazygames.com/ar/game/skydom' },
+            { name: 'Word Search', url: 'https://www.crazygames.com/ar/game/word-search' },
+            { name: 'Classic Sudoku', url: 'http://crazygames.com/ar/game/sudoku-szc' },
+            { name: 'Bridge Builder', url: 'https://www.crazygames.com/ar/game/bridge-builder-eoi' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'physical',
+      title: 'Physical Exercises',
+      subtitle: 'Focusing on body movement',
+      summary: 'Physical activity improves blood and oxygen flow to the brain and stimulates the release of BDNF protein, which is responsible for growing and protecting neurons. It also helps reduce stress, which can accelerate cognitive decline.',
+      coverImage: '/images/education/exercise_tasks_1777347869581.png',
+      content: [
+        {
+          heading: '1. Light Activity',
+          text: 'Gentle walking or seated "Chair Exercises" are excellent ways to maintain physical health without overexertion.'
+        },
+        {
+          heading: '2. Simplified Explanation',
+          text: 'These exercises aim to keep the body active and ensure the brain receives the nutrients it needs through better circulation.'
         }
       ]
     },
@@ -71,23 +81,6 @@ export const mentalExercisesData = {
   ],
   ar: [
     {
-      id: 'physical',
-      title: 'التمارين البدنية (Physical Exercises)',
-      subtitle: 'التركيز على حركة الجسم',
-      summary: 'تهدف هذه التمارين إلى تحسين تدفق الدم والأكسجين إلى الدماغ. ممارسة الرياضة تحفز إفراز بروتين يسمى (BDNF)، وهو المسؤول عن نمو الخلايا العصبية وحمايتها، كما تساعد في تقليل التوتر الذي يسرع من تدهور الحالة.',
-      coverImage: '/images/education/exercise_tasks_1777347869581.png',
-      content: [
-        {
-          heading: '1. النشاط الخفيف',
-          text: 'مثل المشي الخفيف أو تمارين الكرسي (Chair Exercises) التي تناسب قدرات المريض البدنية.'
-        },
-        {
-          heading: '2. الشرح المبسط',
-          text: 'الهدف هو الحفاظ على كفاءة الخلايا السليمة المتبقية وإبطاء وتيرة تدهور القدرات الإدراكية.'
-        }
-      ]
-    },
-    {
       id: 'cognitive',
       title: 'تمارين الإدراك والذاكرة (Cognitive Exercises)',
       subtitle: 'تمرين العقل تماماً كما نمرن العضلات',
@@ -101,6 +94,33 @@ export const mentalExercisesData = {
         {
           heading: '2. الشرح المبسط',
           text: 'الهدف من هذه التمارين هو إبقاء العقل نشطاً ومنع تدهور الذاكرة والقدرة على التركيز.'
+        },
+        {
+          heading: '3. الألعاب التفاعلية (Mental Games)',
+          text: 'العب هذه الألعاب التفاعلية المختارة بعناية للحفاظ على نشاط عقلك وتحفيز التركيز:',
+          links: [
+            { name: 'لعبة سكايدوم (تطابق)', url: 'https://www.crazygames.com/ar/game/skydom' },
+            { name: 'البحث عن الكلمات', url: 'https://www.crazygames.com/ar/game/word-search' },
+            { name: 'سودوكو الكلاسيكية', url: 'http://crazygames.com/ar/game/sudoku-szc' },
+            { name: 'بناء الجسور', url: 'https://www.crazygames.com/ar/game/bridge-builder-eoi' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'physical',
+      title: 'التمارين البدنية (Physical Exercises)',
+      subtitle: 'التركيز على حركة الجسم',
+      summary: 'تهدف هذه التمارين إلى تحسين تدفق الدم والأكسجين إلى الدماغ. ممارسة الرياضة تحفز إفراز بروتين يسمى (BDNF)، وهو المسؤول عن نمو الخلايا العصبية وحمايتها، كما تساعد في تقليل التوتر الذي يسرع من تدهور الحالة.',
+      coverImage: '/images/education/exercise_tasks_1777347869581.png',
+      content: [
+        {
+          heading: '1. النشاط الخفيف',
+          text: 'مثل المشي الخفيف أو تمارين الكرسي (Chair Exercises) التي تناسب قدرات المريض البدنية.'
+        },
+        {
+          heading: '2. الشرح المبسط',
+          text: 'الهدف هو الحفاظ على كفاءة الخلايا السليمة المتبقية وإبطاء وتيرة تدهور القدرات الإدراكية.'
         }
       ]
     },

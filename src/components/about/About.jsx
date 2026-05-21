@@ -16,7 +16,9 @@ const About = () => {
 
     // Get team members from translations
     // We cast to array if it's not already, though t returns the array from json
-    const members = t('about.team', { returnObjects: true }) || [];
+    const allMembers = t('about.team', { returnObjects: true }) || [];
+    const supervisor = Array.isArray(allMembers) ? allMembers.find(m => m.id === 10) : null;
+    const members = Array.isArray(allMembers) ? allMembers.filter(m => m.id !== 10) : [];
     const values = t('about.values', { returnObjects: true }) || [];
 
     return (
@@ -68,10 +70,19 @@ const About = () => {
                 <p style={{ maxWidth: '500px', color: 'var(--text-muted)' }}>{t('about.project')}</p>
             </motion.div>
 
+            {/* ── Supervisor Card ───────────────────────────────────────── */}
+            {supervisor && (
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
+                    <div style={{ maxWidth: '400px', width: '100%' }}>
+                        <TeamMemberCard member={supervisor} index={0} />
+                    </div>
+                </div>
+            )}
+
             {/* ── Team Grid ──────────────────────────────────────────────── */}
             <div className="team-grid-about">
                 {Array.isArray(members) && members.map((member, i) => (
-                    <TeamMemberCard key={member.id} member={member} index={i} />
+                    <TeamMemberCard key={member.id} member={member} index={i + 1} />
                 ))}
             </div>
 

@@ -22,23 +22,6 @@ const MentalExercises = () => {
         </div>
       </div>
 
-      <div className="video-section-header animate-fade-in">
-        <p className="goal-info-text">
-          <span>{t('mentalExercises.goalInfo')}</span>
-        </p>
-      </div>
-
-      <div className="video-card-wrapper animate-fade-in">
-        <div className="video-card">
-          <iframe 
-            src="https://www.youtube.com/embed/9nDBY2tH3lI?autoplay=0&controls=1&loop=1&playlist=9nDBY2tH3lI" 
-            title="Mental Exercises Intro"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowFullScreen
-          ></iframe>
-        </div>
-      </div>
-
       <div className="alzheimer-nav-cards">
         {data.map((sectionData) => (
           <div 
@@ -59,6 +42,8 @@ const MentalExercises = () => {
         ))}
       </div>
 
+
+
       <div className="alzheimer-vertical-sections">
         {data.map((sectionData, index) => {
           const isOdd = index % 2 !== 0;
@@ -75,13 +60,35 @@ const MentalExercises = () => {
                       <h2>{sectionData.title}</h2>
                       <p className="section-subtitle">{sectionData.subtitle}</p>
                     </div>
-
-                    <p className="section-summary-lead">{sectionData.summary}</p>
                     
                     {sectionData.content.map((paragraph, idx) => (
                       <div key={idx} className="content-block">
                         <h3>{paragraph.heading}</h3>
                         <p>{paragraph.text}</p>
+                        {paragraph.links && (
+                          <div className="game-links-container" style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', marginTop: '15px' }}>
+                            {paragraph.links.map((game, gIdx) => (
+                              <a 
+                                key={gIdx}
+                                href={game.url} 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="game-link-btn" 
+                                style={{ 
+                                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', 
+                                  padding: '12px 24px', background: 'linear-gradient(135deg, var(--primary), var(--secondary))', 
+                                  color: 'white', fontWeight: 'bold', borderRadius: '30px', 
+                                  textDecoration: 'none', boxShadow: '0 4px 15px rgba(93, 173, 226, 0.4)',
+                                  transition: 'all 0.3s ease'
+                                }}
+                                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 8px 25px rgba(93, 173, 226, 0.6)'; }}
+                                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 15px rgba(93, 173, 226, 0.4)'; }}
+                              >
+                                🎮 {game.name}
+                              </a>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -92,6 +99,10 @@ const MentalExercises = () => {
                         <img src={sectionData.coverImage} alt={sectionData.title} className="main-visual-img" />
                       </div>
                     )}
+                    
+                    <p className="section-summary-lead" style={{ marginTop: '1.5rem', padding: '0 1rem', textAlign: 'center', lineHeight: '1.6', fontSize: '1.05rem', color: 'var(--text-main)' }}>
+                      {sectionData.summary}
+                    </p>
                     
                     {sectionData.images && sectionData.images.filter(img => img.src !== sectionData.coverImage).length > 0 && (
                       <div className="supplementary-images">
@@ -109,6 +120,23 @@ const MentalExercises = () => {
             </section>
           );
         })}
+      </div>
+
+      <div className="video-section-header animate-fade-in" style={{ marginTop: '4rem' }}>
+        <p className="goal-info-text">
+          <span>{t('mentalExercises.goalInfo')}</span>
+        </p>
+      </div>
+
+      <div className="video-card-wrapper animate-fade-in" style={{ marginBottom: '4rem' }}>
+        <div className="video-card">
+          <iframe 
+            src="https://www.youtube.com/embed/9nDBY2tH3lI?autoplay=0&controls=1&loop=1&playlist=9nDBY2tH3lI" 
+            title="Mental Exercises Intro"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowFullScreen
+          ></iframe>
+        </div>
       </div>
     </div>
   );

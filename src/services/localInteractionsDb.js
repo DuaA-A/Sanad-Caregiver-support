@@ -113,7 +113,43 @@ const gliptins = ['sitagliptin', 'januvia', 'vildagliptin', 'galvus', 'janumet',
 // 9. Antibiotics - Specific
 const amoxicillinGroup = ['amoxicillin', 'amoxil', 'augmentin', 'hibiotic', 'curam', 'flumox'];
 
+// 10. Antihypertensives
+const antihypertensives = ['amlodipine', 'nifedipine', 'lisinopril', 'valsartan', 'losartan', 'norvasc', 'exforge', 'tareg', 'concor amlo'];
+
+// 11. Sedatives & Sleep Meds
+const sedativesGroup = ['diazepam', 'alprazolam', 'zolpidem', 'lorazepam', 'clonazepam', 'valium', 'xanax', 'lexotanil', 'rivotril', 'stilnox', 'night calm'];
+
 const ADDITIONAL_ENTRIES = [
+
+  // Memantine + Antihypertensives (e.g., Amlodipine)
+  ...createCombinations(memantineGroup, antihypertensives, {
+    severity: 'Moderate (Level 2)',
+    description: 'زيادة الدوخة.\nانخفاض ضغط الدم.\nخطر السقوط لدى كبار السن.',
+    genderSpecifics: 'N/A',
+    comment: 'التحرك ببطء خاصة عند القيام.\nشرب كمية كافية من المياه.\nاستخدام دعم أثناء المشي لو لزم.\nقياس ضغط الدم إذا ظهرت أعراض.',
+    firstAid: {
+      general: 'App Alert Example: “Risk of dizziness and falls may increase. Stand up slowly and monitor blood pressure.”',
+      toxicity: 'N/A',
+      emergencyProtocol: 'Clinical evaluation required if falls occur.',
+      pregnancy: 'N/A',
+      pediatric: 'N/A'
+    }
+  }),
+  // Donepezil + Sedatives & Sleep Meds
+  ...createCombinations(cholinesteraseInhibitors, sedativesGroup, {
+    severity: 'Major (Level 3)',
+    description: 'confusion.\nexcessive sedation.\nfalls.\nworsening cognition.',
+    genderSpecifics: 'Elderly: High risk of severe confusion and physical injuries from falls.',
+    comment: 'تجنب القيادة أو المشي وحده.\nتقليل الجرعات تحت إشراف طبي.',
+    firstAid: {
+      general: 'App Alert Example: “Increased risk of confusion and falls. Avoid driving and take precautions when walking.”',
+      toxicity: 'RED FLAGS: Extreme lethargy, respiratory depression, or sudden delirium.',
+      emergencyProtocol: 'ER evaluation if patient is unarousable.',
+      pregnancy: 'N/A',
+      pediatric: 'N/A'
+    }
+  }),
+
   // 1. Anticholinergics
   ...createCombinations(cholinesteraseInhibitors, anticholinergics, {
     severity: 'Critical (Level 4)',
